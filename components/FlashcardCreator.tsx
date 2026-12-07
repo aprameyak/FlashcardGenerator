@@ -5,6 +5,13 @@ interface FlashcardCreatorProps {
   isLoading: boolean;
 }
 
+const SAMPLE_TOPICS = [
+  'React Basics',
+  'World History',
+  'JavaScript Closures',
+  'Machine Learning Intro',
+];
+
 const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
   const [topic, setTopic] = useState('');
   const [numCards, setNumCards] = useState(5);
@@ -67,6 +74,33 @@ const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
         cursor: 'not-allowed',
       },
     },
+    sampleRow: {
+      display: 'flex',
+      flexWrap: 'wrap' as const,
+      alignItems: 'center',
+      gap: '8px',
+    },
+    sampleLabel: {
+      fontSize: '0.8rem',
+      color: '#6b7280',
+    },
+    samplePill: {
+      padding: '6px 12px',
+      borderRadius: '999px',
+      border: '1px solid #c7d2fe',
+      backgroundColor: '#eef2ff',
+      color: '#4338ca',
+      fontSize: '0.8rem',
+      cursor: 'pointer',
+      transition: 'all 0.2s ease',
+      '&:hover': {
+        backgroundColor: '#e0e7ff',
+      },
+      '&:disabled': {
+        opacity: 0.5,
+        cursor: 'not-allowed',
+      },
+    },
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -94,6 +128,20 @@ const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
             minLength={3}
             maxLength={100}
           />
+          <div style={styles.sampleRow}>
+            <span style={styles.sampleLabel}>Try a sample:</span>
+            {SAMPLE_TOPICS.map((sample) => (
+              <button
+                key={sample}
+                type="button"
+                disabled={isLoading}
+                onClick={() => setTopic(sample)}
+                style={styles.samplePill}
+              >
+                {sample}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div style={styles.inputGroup}>
