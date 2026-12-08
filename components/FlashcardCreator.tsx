@@ -3,6 +3,8 @@ import { useState } from 'react';
 interface FlashcardCreatorProps {
   onSubmit: (topic: string, numCards: number) => void;
   isLoading: boolean;
+  error?: string;
+  onDismissError?: () => void;
 }
 
 const SAMPLE_TOPICS = [
@@ -12,7 +14,7 @@ const SAMPLE_TOPICS = [
   'Machine Learning Intro',
 ];
 
-const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
+const FlashcardCreator = ({ onSubmit, isLoading, error, onDismissError }: FlashcardCreatorProps) => {
   const [topic, setTopic] = useState('');
   const [numCards, setNumCards] = useState(5);
 
@@ -101,6 +103,34 @@ const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
         cursor: 'not-allowed',
       },
     },
+    errorBanner: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: '12px',
+      backgroundColor: '#fee2e2',
+      borderLeft: '4px solid #ef4444',
+      padding: '12px 16px',
+      borderRadius: '8px',
+      marginBottom: '20px',
+    },
+    errorText: {
+      color: '#b91c1c',
+      fontSize: '0.875rem',
+    },
+    errorDismiss: {
+      backgroundColor: 'transparent',
+      border: 'none',
+      color: '#b91c1c',
+      fontSize: '1.125rem',
+      lineHeight: '1',
+      cursor: 'pointer',
+      padding: '4px',
+      borderRadius: '4px',
+      '&:hover': {
+        backgroundColor: '#fecaca',
+      },
+    },
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -112,6 +142,21 @@ const FlashcardCreator = ({ onSubmit, isLoading }: FlashcardCreatorProps) => {
 
   return (
     <div style={styles.container}>
+      {error && (
+        <div style={styles.errorBanner} role="alert">
+          <span style={styles.errorText}>{error}</span>
+          {onDismissError && (
+            <button
+              type="button"
+              onClick={onDismissError}
+              style={styles.errorDismiss}
+              aria-label="Dismiss error message"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      )}
       <form onSubmit={handleSubmit} style={styles.form}>
         <div style={styles.inputGroup}>
           <label htmlFor="topic" style={styles.label}>
